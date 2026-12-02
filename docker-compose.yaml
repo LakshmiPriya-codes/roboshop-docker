@@ -10,6 +10,20 @@ services:
      container_name: catalogue
      depends_on:
       - mongodb  
+    user:
+     build: ./user
+     image: joindevops/user:v1
+     container_name: user
+     depends_on:
+      - redis
+      - mongodb
+     environment:
+        MONGO: true 
+        REDIS_URL: 'redis://redis:6379' 
+        MONGO_URL: "mongodb://mongodb:27017/users"
+    redis:
+     image: redis:7
+     container_name: redis # docker run -d --name redis --network roboshop redis:7
     frontend:
      build: ./frontend
      image: joindevops/frontend:v1
@@ -17,7 +31,8 @@ services:
      ports:
       - "80:80"
      depends_on:
-      - catalogue  
+      - catalogue 
+      - user 
 networks:
    default: # this means all the services in this file use this network
      name: roboshop   
