@@ -21,6 +21,17 @@ services:
         MONGO: true 
         REDIS_URL: 'redis://redis:6379' 
         MONGO_URL: "mongodb://mongodb:27017/users"
+    cart:
+     build: ./cart
+     image: joindevops/cart:v1
+     container_name: cart
+     depends_on:
+      - redis
+      - catalogue
+     environment:
+       REDIS_HOST: redis
+       CATALOGUE_HOST: catalogue  
+       CATALOGUE_PORT: 8080 
     redis:
      image: redis:7
      container_name: redis # docker run -d --name redis --network roboshop redis:7
