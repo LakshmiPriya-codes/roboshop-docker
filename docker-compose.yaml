@@ -44,6 +44,7 @@ services:
      depends_on:
       - catalogue 
       - user 
+      - cart
 networks:
    default: # this means all the services in this file use this network
      name: roboshop   
