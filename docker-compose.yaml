@@ -36,6 +36,7 @@ services:
       build: ./mysql
       image: joindevops/mysql:v1
       container_name: mysql
+      command: mysql-native-password=ON
       environment: 
         MYSQL_ROOT_PASSWORD: RoboShop@1  
     redis:
