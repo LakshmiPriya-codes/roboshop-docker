@@ -63,7 +63,7 @@ services:
      container_name: redis # docker run -d --name redis --network roboshop redis:7
     mysql:
       build: ./mysql
-      image: joindevops/mysql:v5
+      image: joindevops/mysql:v6
       container_name: mysql
       command: --innodb-lock_wait_timeout=120
       environment: 
