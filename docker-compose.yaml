@@ -2,19 +2,19 @@ name: roboshop
 services:
   mongodb:
       build: ./mongodb                
-      image: awsdevops4priya/mongodb:v1    # docker build -t joindevops/mongodb:v1
+      image: joindevops/mongodb:v1    # docker build -t joindevops/mongodb:v1
       container_name: mongodb         # docker run -d --network roboshop joindevops/mongodb:v1
       volumes:
-       - mongodb:/data/db  
+       - mongodb:/data/db     # mongodb stores data in /data/db directory
   catalogue:
      build: ./catalogue
-     image: awsdevops4priya/catalogue:v1
+     image: joindevops/catalogue:v1
      container_name: catalogue
      depends_on:
       - mongodb  
   user:
      build: ./user
-     image: awsdevops4priya/user:v1
+     image: joindevops/user:v1
      container_name: user
      depends_on:
       - redis
@@ -25,7 +25,7 @@ services:
         MONGO_URL: "mongodb://mongodb:27017/users"
   cart:
      build: ./cart
-     image: awsdevops4priya/cart:v1
+     image: joindevops/cart:v1
      container_name: cart
      depends_on:
       - redis
@@ -36,7 +36,7 @@ services:
        CATALOGUE_PORT: 8080 
   shipping:
       build: ./shipping
-      image: awsdevops4priya/shipping:v1
+      image: joindevops/shipping:v1
       container_name: shipping
       environment:
         CART_ENDPOINT: "cart:8080"
@@ -46,7 +46,7 @@ services:
         - mysql
   payment: 
       build: ./payment
-      image: awsdevops4priya/payment:v1
+      image: joindevops/payment:v1
       container_name: payment
       environment:
         CART_HOST: cart
@@ -67,7 +67,7 @@ services:
       - redis:/data
   mysql:
       build: ./mysql
-      image: awsdevops4priya/mysql:v6
+      image: joindevops/mysql:v6
       container_name: mysql
       command: --innodb-lock_wait_timeout=120
       environment: 
@@ -84,7 +84,7 @@ services:
       - rabbitmq:/var/lib/rabbitmq      
   frontend:
      build: ./frontend
-     image: awsdevops4priya/frontend:v1
+     image: joindevops/frontend:v1
      container_name: frontend
      ports:
       - "80:80"
