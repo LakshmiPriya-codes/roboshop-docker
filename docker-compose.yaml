@@ -4,7 +4,7 @@ services:
       build: ./mongodb                
       image: awsdevops4priya/mongodb:v1    # docker build -t joindevops/mongodb:v1
       container_name: mongodb         # docker run -d --network roboshop joindevops/mongodb:v1
-    volumes:
+      volumes:
        - mongodb:/data/db  
   catalogue:
      build: ./catalogue
