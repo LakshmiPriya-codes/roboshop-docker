@@ -2,17 +2,19 @@ name: roboshop
 services:
     mongodb:
       build: ./mongodb                
-      image: joindevops/mongodb:v1    # docker build -t joindevops/mongodb:v1
+      image: awsdevops4priya/mongodb:v1    # docker build -t joindevops/mongodb:v1
       container_name: mongodb         # docker run -d --network roboshop joindevops/mongodb:v1
+    volumes:
+       - mongodb:/data/db  
     catalogue:
      build: ./catalogue
-     image: joindevops/catalogue:v1
+     image: awsdevops4priya/catalogue:v1
      container_name: catalogue
      depends_on:
       - mongodb  
     user:
      build: ./user
-     image: joindevops/user:v1
+     image: awsdevops4priya/user:v1
      container_name: user
      depends_on:
       - redis
@@ -23,7 +25,7 @@ services:
         MONGO_URL: "mongodb://mongodb:27017/users"
     cart:
      build: ./cart
-     image: joindevops/cart:v1
+     image: awsdevops4priya/cart:v1
      container_name: cart
      depends_on:
       - redis
@@ -34,7 +36,7 @@ services:
        CATALOGUE_PORT: 8080 
     shipping:
       build: ./shipping
-      image: joindevops/shipping:v1
+      image: awsdevops4priya/shipping:v1
       container_name: shipping
       environment:
         CART_ENDPOINT: "cart:8080"
@@ -44,7 +46,7 @@ services:
         - mysql
     payment: 
       build: ./payment
-      image: joindevops/payment:v1
+      image: awsdevops4priya/payment:v1
       container_name: payment
       environment:
         CART_HOST: cart
@@ -61,22 +63,28 @@ services:
     redis:
      image: redis:7
      container_name: redis # docker run -d --name redis --network roboshop redis:7
+     volumes:
+      - redis:/data
     mysql:
       build: ./mysql
-      image: joindevops/mysql:v6
+      image: awsdevops4priya/mysql:v6
       container_name: mysql
       command: --innodb-lock_wait_timeout=120
       environment: 
         MYSQL_ROOT_PASSWORD: RoboShop@1
+    volumes:
+      - mysql:/var/lib/mysql    
     rabbitmq:
      image: rabbitmq:3
      container_name: rabbitmq
      environment:
        RABBITMQ_DEFAULT_USER: roboshop
-       RABBITMQ_DEFAULT_PASS: roboshop123      
+       RABBITMQ_DEFAULT_PASS: roboshop123  
+     volumes:
+      - rabbitmq:/var/lib/rabbitmq      
     frontend:
      build: ./frontend
-     image: joindevops/frontend:v1
+     image: awsdevops4priya/frontend:v1
      container_name: frontend
      ports:
       - "80:80"
@@ -91,3 +99,8 @@ networks:
      name: roboshop   
      driver: bridge
      external: false        # if true it should be created manually, if false docker creates this network 
+volumes:
+ mongodb:   #docker volume create mongodb
+ redis:      #docker volume create redis
+ mysql:      #docker volume create mysql
+ rabbitmq:   #docker volume create rabbitmq
