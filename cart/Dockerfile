@@ -10,8 +10,8 @@ WORKDIR /app
 EXPOSE 8080
 ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue" 
-RUN addgroup -S roboshop && adduser -S  -G roboshop roboshop  && \      #RUN addgroup -S appgroup && adduser -S appuser -G appgroup #--to add user to alpine
-    chown -R roboshop:roboshop /app     #to reduce the layers
+RUN addgroup -S roboshop && adduser -S  -G roboshop roboshop  && \
+    chown -R roboshop:roboshop /app     
 COPY --from=builder /app /app     #frequently changing on top
 USER roboshop                                                                      
 CMD ["node", "server.js"]    
