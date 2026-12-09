@@ -1,7 +1,28 @@
-FROM node:20
+FROM node:20.20.2-alpine3.23 as builder
 WORKDIR /app
 COPY package.json .
-COPY *.js .
+COPY server.js .
+#node_modules
 RUN npm install
+
+FROM node:20.20.2-alpine3.23
+WORKDIR /app
 EXPOSE 8080
-CMD ["node", "server.js"]
+ENV MONGO="true" \
+    MONGO_URL="mongodb://mongodb:27017/catalogue" 
+RUN addgroup -S roboshop && adduser -S  -G roboshop roboshop  && \      #RUN addgroup -S appgroup && adduser -S appuser -G appgroup #--to add user to alpine
+    chown -R roboshop:roboshop /app     #to reduce the layers
+COPY --from=builder /app /app     #frequently changing on top
+USER roboshop                                                                      
+CMD ["node", "server.js"]    
+
+
+
+
+# FROM node:20
+# WORKDIR /app
+# COPY package.json .
+# COPY *.js .
+# RUN npm install
+# EXPOSE 8080
+# CMD ["node", "server.js"]
